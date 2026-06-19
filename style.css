@@ -1,0 +1,117 @@
+/* Charmer — лендинг. Шрифты: William Subhead LC + Even Mono (локально установлены),
+   фолбэк Source Serif 4 + PT Mono (Google) для машин без фирменных шрифтов. */
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&family=PT+Mono&display=swap');
+
+/* Фирменные шрифты не вшиваются (лицензия) — у кого установлены, увидят родные
+   по точному имени семейства; у остальных — Google-фолбэк ниже. */
+
+:root{
+  --milk:#faf9f5; --ink:#19191a; --muted:#8a857c; --line:#e4e0d6;
+  --serif:"William Subhead LC Regular","William Subhead LC","Source Serif 4",Georgia,serif;
+  --mono:"Even Mono","PT Mono",ui-monospace,monospace;
+  --maxw:1200px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+/* password gate */
+#gate{display:none}
+html.locked{overflow:hidden}
+html.locked #gate{display:flex;position:fixed;inset:0;z-index:100;background:var(--milk);align-items:center;justify-content:center}
+html.locked header,html.locked main,html.locked footer{display:none}
+.gatecard{width:360px;max-width:88vw;text-align:center;font-family:var(--serif)}
+.gatecard .glogo{height:30px;width:auto;color:var(--ink);margin-bottom:30px}
+.gatecard h2{font-size:26px;margin:0 0 6px}
+.gatecard p{color:var(--muted);font-size:15px;margin:0 0 22px}
+.gatecard input{width:100%;border:1px solid var(--line);border-radius:9px;padding:14px 16px;font-family:var(--serif);font-size:18px;background:#fff;text-align:center;outline:none}
+.gatecard input:focus{border-color:var(--ink)}
+.gatecard button{width:100%;margin-top:12px;border:none;background:var(--ink);color:var(--milk);font-family:var(--mono);text-transform:uppercase;letter-spacing:.09em;font-size:13px;padding:15px;border-radius:9px;cursor:pointer}
+.gatecard .err{color:#a23;font-size:13px;height:18px;margin-top:12px}
+body{
+  margin:0;background:var(--milk);color:var(--ink);
+  font-family:var(--serif);font-size:20px;line-height:1.5;
+  font-feature-settings:"ss02" 1,"ss03" 1,"lnum" 1,"pnum" 1;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 36px}
+.mono{font-family:var(--mono);text-transform:uppercase;letter-spacing:.09em;font-size:13px;line-height:1.5;font-feature-settings:"case" 1}
+.it{font-style:italic}
+.muted{color:var(--muted)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(250,249,245,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .bar{display:flex;align-items:center;justify-content:space-between;padding:18px 36px;max-width:var(--maxw);margin:0 auto}
+header .logo{display:flex;align-items:center;color:var(--ink)}
+header .logomark{height:22px;width:auto;display:block}
+header nav{display:flex;gap:26px}
+header nav a{font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;font-size:12px;color:var(--muted)}
+header nav a:hover{color:var(--ink)}
+
+/* section scaffolding */
+section{padding:96px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:none}
+.kick{display:flex;align-items:baseline;gap:14px;margin-bottom:34px}
+.kick .no{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.kick .lbl{font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;font-size:13px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6.4vw,76px);line-height:1.04;letter-spacing:-.02em;margin:0}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.6vw,46px);line-height:1.08;letter-spacing:-.015em;margin:0 0 .5em}
+h3{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.2;margin:0 0 .35em}
+p{margin:0 0 1em;max-width:62ch}
+.lead{font-size:23px;line-height:1.5}
+
+/* hero */
+.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;padding:120px 0 90px}
+.hero .eyebrow{margin-bottom:28px}
+.hero h1{max-width:16ch}
+.hero .sub{margin-top:30px;font-size:24px;max-width:48ch;color:#2a2a2b}
+.hero .meta{margin-top:48px;display:flex;gap:28px;align-items:center}
+
+/* generic grid */
+.grid{display:grid;gap:48px 56px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+
+/* about columns */
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.cols2 p{font-size:21px}
+
+/* principles / services numbered */
+.num-item{padding-top:22px;border-top:1px solid var(--line)}
+.num-item .n{font-family:var(--mono);font-size:13px;color:var(--muted);margin-bottom:14px}
+.num-item p{color:#33322f;font-size:18px;margin:0}
+
+/* formats */
+.fmt{padding:26px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:64px 1fr;gap:24px}
+.fmt .rn{font-family:var(--mono);font-size:13px;color:var(--muted);padding-top:6px}
+.fmt p{font-size:18px;color:#33322f;margin:.4em 0 0}
+
+/* cases */
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.case{padding:30px 24px 30px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px;transition:padding-left .25s ease}
+.case:hover{padding-left:12px}
+.case .yr{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.case .nm{font-size:30px;line-height:1.05}
+.case .tp{font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;font-size:12px;color:var(--muted)}
+.case .go{font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;font-size:12px;margin-top:auto}
+
+/* contact */
+.contact{background:var(--ink);color:var(--milk);border:none}
+.contact h2{font-size:clamp(36px,5vw,64px)}
+.contact a.big{font-size:28px;border-bottom:1px solid rgba(250,249,245,.35);padding-bottom:2px}
+.contact .rows{margin-top:40px;display:flex;gap:60px;flex-wrap:wrap}
+.contact .rows .mono{color:rgba(250,249,245,.6)}
+
+/* footer motto */
+footer{padding:30px 0;border-top:1px solid var(--line)}
+footer .row{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.motto{font-family:var(--serif);font-size:20px}
+.motto .m{font-family:var(--mono);text-transform:uppercase;font-size:13px;letter-spacing:.08em}
+
+@media(max-width:860px){
+  .wrap,header .bar{padding-left:22px;padding-right:22px}
+  header nav{display:none}
+  .cols2,.g2,.g3,.cases{grid-template-columns:1fr}
+  section{padding:64px 0}
+  .hero{min-height:auto;padding:80px 0 60px}
+}

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru" class="locked">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charmer — стратегия, дизайн и продуктовое сопровождение</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="gate">
+  <form class="gatecard" onsubmit="return unlock(event)">
+    <img class="glogo" src="logo.svg" alt="Charmer">
+    <h2>Страница под паролем</h2>
+    <p>Введите пароль для доступа</p>
+    <input id="pw" type="password" placeholder="Пароль" autocomplete="off" autofocus>
+    <button type="submit">Войти</button>
+    <div class="err" id="gerr"></div>
+  </form>
+</div>
+<script>
+(function(){
+  var P="necharmer";
+  if(sessionStorage.getItem('charmer_ok')==='1')document.documentElement.classList.remove('locked');
+  window.unlock=function(e){e.preventDefault();
+    var v=document.getElementById('pw').value;
+    if(v===P){sessionStorage.setItem('charmer_ok','1');document.documentElement.classList.remove('locked');}
+    else{document.getElementById('gerr').textContent='Неверный пароль';document.getElementById('pw').value='';document.getElementById('pw').focus();}
+    return false;};
+})();
+</script>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="#top" aria-label="Charmer"><img class="logomark" src="logo.svg" alt="Charmer"></a>
+    <nav>
+      <a href="#about">Студия</a>
+      <a href="#do">Что делаем</a>
+      <a href="#formats">Форматы</a>
+      <a href="#cases">Кейсы</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="mono eyebrow">Дизайн-студия · от&nbsp;замысла&nbsp;к&nbsp;действию</div>
+    <h1>Стратегия, дизайн и&nbsp;продуктовое сопровождение</h1>
+    <div class="sub">Создаём визуальные системы и цифровые продукты для проектов, где важны структура, характер и долгосрочная устойчивость бренда.</div>
+    <div class="meta">
+      <a href="#contact" class="mono">Обсудить проект →</a>
+      <span class="mono muted">16 июня 2026</span>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="kick"><span class="no">01</span><span class="lbl">Студия</span></div>
+    <h2 style="max-width:18ch">Соединяем стратегию, брендинг и&nbsp;цифровой дизайн</h2>
+    <div class="cols2" style="margin-top:36px">
+      <div>
+        <p>Charmer — дизайн-студия, работающая на стыке стратегии, брендинга и цифрового дизайна. Мы создаём визуальные системы и цифровые продукты для проектов, где важны структура, характер и долгосрочная устойчивость бренда — от культурных институций, парков и общественных пространств до сервисов и продуктов федерального масштаба.</p>
+        <p>В работе с пространствами мы соединяем брендинг, навигацию, цифровые продукты и точки контакта с посетителем — от входа и билета до сайта и носителей. Среди проектов команды — сайт Музея <span class="it">«Гараж»</span>; брендинг, навигация и сайт рынка <span class="it">Teze Bazar</span> в Баку; сайт <span class="it">«Бутылки»</span> в Новой Голландии; сайты <span class="it">Парка Горького</span> и музея-заповедника <span class="it">«Коломенское»</span>; брендинг и дизайн ТВ-трансляций «Фонбет Кубка России по футболу».</p>
+      </div>
+      <div>
+        <p>С 2010 года команда работает с крупными компаниями и культурными площадками. Среди клиентов — <span class="it">Яндекс, Газпром&nbsp;Нефть, Точка&nbsp;Банк, Альфа-Банк, Mail.ru</span> и другие бизнесы, для которых важны устойчивые дизайн-системы и единый пользовательский опыт на разных уровнях продукта.</p>
+        <p>Опыт работы с публичными пространствами, музеями и крупными брендами позволяет соединять задачи среды, бренда и интерфейса: выстраивать понятные системы, которые одинаково хорошо работают и в интерфейсе, и в точках контакта за его пределами.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRINCIPLES -->
+  <section id="principles">
+    <div class="kick"><span class="no">02</span><span class="lbl">Наши принципы</span></div>
+    <div class="grid g2">
+      <div class="num-item"><div class="n">01</div><h3>Ясность идеи</h3><p>Упрощаем сложное и выделяем главное — чтобы решения были интуитивными и точными.</p></div>
+      <div class="num-item"><div class="n">02</div><h3>Внимание к деталям</h3><p>Точность рождает качество. Вникаем в каждую деталь, чтобы результат был лёгким и долговечным.</p></div>
+      <div class="num-item"><div class="n">03</div><h3>Партнёрство и доверие</h3><p>Строим отношения на взаимном уважении — чтобы процесс был прозрачным, а результат выверенным и предсказуемым.</p></div>
+      <div class="num-item"><div class="n">04</div><h3>Открытость новому</h3><p>Остаёмся любопытными и гибкими — ищем новые способы, как дизайн помогает идеям и бизнесу расти.</p></div>
+    </div>
+  </section>
+
+  <!-- WHAT WE DO -->
+  <section id="do">
+    <div class="kick"><span class="no">03</span><span class="lbl">Что мы делаем</span></div>
+    <div class="grid g2">
+      <div class="num-item"><div class="n">I — Исследование и стратегия</div><p>Каждый проект начинается с понимания рынка, аудитории и контекста. Определяем цели, позиционирование и ключевые принципы бренда, формируя основу для всех последующих решений — от коммуникации до визуального языка.</p></div>
+      <div class="num-item"><div class="n">II — Брендинг</div><p>На основе стратегии создаём визуальную систему бренда — от логотипа и типографики до принципов работы с графикой, изображениями и носителями. Инструменты, которые помогают бренду сохранять целостность и узнаваемость во всех точках контакта.</p></div>
+      <div class="num-item"><div class="n">III — Продуктовое дизайн-сопровождение</div><p>Подключаемся к внутренней команде продукта и усиливаем её на короткой или длинной дистанции. Работаем над развитием интерфейсов, дизайн-систем, новых сценариев и продуктовых инициатив в удобном для команды формате.</p></div>
+      <div class="num-item"><div class="n">IV — Диджитал-дизайн</div><p>Проектируем сайты, сервисы и цифровые продукты. Создаём системы, в которых бренд, структура и пользовательский опыт работают как единое целое — от первого экрана до запуска.</p></div>
+    </div>
+  </section>
+
+  <!-- FORMATS -->
+  <section id="formats">
+    <div class="kick"><span class="no">04</span><span class="lbl">Форматы работы</span></div>
+    <div class="cols2" style="gap:64px">
+      <div>
+        <h3>Проектная работа</h3>
+        <p class="muted" style="font-size:18px">Формат для задач с чётко определёнными целями, объёмом работ и сроками. Подходит, когда результат, этапы и зона ответственности сторон могут быть согласованы до старта проекта.</p>
+      </div>
+      <div>
+        <h3>Продуктовое сотрудничество</h3>
+        <div class="fmt"><div class="rn">I</div><div><b style="font-weight:400">Продуктовый спринт — 2 недели</b><p>Сфокусированный цикл под конкретную задачу: лендинг, продуктовые экраны, рекламная кампания, расширение бренд-системы, моушн. Когда важно быстро собрать или усилить отдельный элемент системы.</p></div></div>
+        <div class="fmt"><div class="rn">II</div><div><b style="font-weight:400">Retainer — ежемесячное сопровождение</b><p>Работаем как расширение внутренней команды: новые сценарии, дизайн-системы, запуск функций и поддержка качества пользовательского опыта. Непрерывность решений и целостность бренда.</p></div></div>
+        <div class="fmt"><div class="rn">III</div><div><b style="font-weight:400">Почасовая поддержка</b><p>Гибкий формат для точечных задач, консультаций и доработок. Для небольших инициатив и оперативных запросов — быстрый доступ к экспертизе команды без полноценного проектного цикла.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASES -->
+  <section id="cases">
+    <div class="kick"><span class="no">05</span><span class="lbl">Избранные кейсы</span></div>
+    <div class="cases">
+      <a class="case"><span class="yr">2026</span><span class="nm">Inside the Games</span><span class="tp">Брендинг и сайт</span><span class="go">Смотреть →</span></a>
+      <a class="case"><span class="yr">2025</span><span class="nm">Yango Group</span><span class="tp">Сайт</span><span class="go">Смотреть →</span></a>
+      <a class="case"><span class="yr">2026</span><span class="nm">Swan Hellenic</span><span class="tp">Сайт</span><span class="go">Смотреть →</span></a>
+      <a class="case"><span class="yr">2026</span><span class="nm">Blink</span><span class="tp">Брендинг и сайт</span><span class="go">Смотреть →</span></a>
+      <a class="case"><span class="yr">2023</span><span class="nm">HPA</span><span class="tp">Брендинг и сайт</span><span class="go">Смотреть →</span></a>
+      <a class="case"><span class="yr">2025</span><span class="nm">Aisthesis</span><span class="tp">Брендинг и сайт</span><span class="go">Смотреть →</span></a>
+      <a class="case"><span class="yr">2019</span><span class="nm">Коломенское</span><span class="tp">Сайт</span><span class="go">Смотреть →</span></a>
+      <a class="case"><span class="yr">2019</span><span class="nm">Пушкинский музей</span><span class="tp">Сайт</span><span class="go">Смотреть →</span></a>
+      <a class="case"><span class="yr">2018</span><span class="nm">Ancestry</span><span class="tp">Брендинг, сайт</span><span class="go">Смотреть →</span></a>
+      <a class="case"><span class="yr">2025</span><span class="nm">Aisthesis Gallery</span><span class="tp">Брендинг и сайт</span><span class="go">Смотреть →</span></a>
+      <a class="case"><span class="yr">2022</span><span class="nm">Teze Bazar</span><span class="tp">Брендинг и сайт</span><span class="go">Смотреть →</span></a>
+      <a class="case"><span class="yr">2020</span><span class="nm">Искусство кино</span><span class="tp">Брендинг и сайт</span><span class="go">Смотреть →</span></a>
+      <a class="case"><span class="yr">2023</span><span class="nm">Марс Медиа</span><span class="tp">Брендинг и моушн</span><span class="go">Смотреть →</span></a>
+      <a class="case"><span class="yr">2017</span><span class="nm">BORK</span><span class="tp">Сайт</span><span class="go">Смотреть →</span></a>
+      <a class="case"><span class="yr">2021</span><span class="nm">Музей «Гараж»</span><span class="tp">Сайт</span><span class="go">Смотреть →</span></a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact" style="margin:0 -36px;padding-left:36px;padding-right:36px">
+    <div style="max-width:var(--maxw);margin:0 auto">
+      <div class="kick"><span class="no" style="color:rgba(250,249,245,.5)">06</span><span class="lbl">Контакты</span></div>
+      <h2>Спасибо за внимание.<br>Готовы обсудить проект предметно.</h2>
+      <div class="rows">
+        <div><div class="mono">Email</div><a class="big" href="mailto:hello@charmer.design">hello@charmer.design</a></div>
+        <div><div class="mono">Telegram</div><a class="big" href="https://t.me/sarnychev">@sarnychev</a></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap row">
+    <span class="mono muted">Charmer · 2026</span>
+    <span class="motto"><span class="m">от</span> <span class="it">замысла</span> <span class="m">к</span> <span class="it">действию</span></span>
+    <span class="mono muted">charmerstudio.com</span>
+  </div>
+</footer>
+
+</body>
+</html>
